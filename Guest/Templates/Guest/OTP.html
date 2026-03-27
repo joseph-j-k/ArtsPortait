@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Verification</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            overflow: hidden;
+        }
+
+        /* Background animation circles */
+        body::before,
+        body::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255, 0, 150, 0.3);
+            filter: blur(100px);
+            animation: move 8s infinite alternate;
+        }
+
+        body::after {
+            background: rgba(0, 200, 255, 0.3);
+            top: 60%;
+            left: 60%;
+        }
+
+        @keyframes move {
+            from {
+                transform: translate(-50px, -50px);
+            }
+
+            to {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 30px;
+            border-radius: 15px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+            animation: fadeIn 1s ease, float 4s ease-in-out infinite;
+        }
+
+        /* Floating animation */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .input-box {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .input-box label {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+            text-align: center;
+            font-size: 18px;
+            letter-spacing: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            transition: 0.3s;
+        }
+
+        /* Input focus glow */
+        .input-box input:focus {
+            box-shadow: 0 0 10px #ff006e;
+        }
+
+        /* BUTTON */
+        .btn {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(45deg, #ff006e, #8338ec);
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Shine effect */
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+            transition: 0.6s;
+        }
+
+        /* Hover + glow */
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #ff006e;
+        }
+
+        /* Click animation */
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .footer-text {
+            margin-top: 10px;
+            font-size: 12px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>🎨 OTP Verification</h2>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="input-box">
+                <label>Enter OTP</label>
+                <input type="text" name="txt_otp" maxlength="6" required>
+            </div>
+
+            <input type="submit" value="Verify OTP" class="btn">
+        </form>
+
+        <div class="footer-text">
+            Enter the OTP sent to your email
+        </div>
+    </div>
+
+    {% if msg %}
+    <script>
+        alert("{{msg}}");
+    </script>
+    {% endif %}
+
+</body>
+
+</html>

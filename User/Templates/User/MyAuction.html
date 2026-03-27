@@ -1,0 +1,125 @@
+{% extends 'User/header.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Auctions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        td img {
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* New styles for delivery status */
+        .status {
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .status.pending {
+            background-color: #ffc107;
+            color: black;
+        }
+        .status.collected {
+            background-color: #17a2b8;
+            color: white;
+        }
+        .status.delivered {
+            background-color: #28a745;
+            color: white;
+        }
+        .delivery-info {
+            margin-top: 5px;
+            font-size: 0.9em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="heading">Auction Details</h1>
+
+    <table cellpadding="10">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Work</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Start Time</th>
+                <th>Artist</th>
+                <th>Bid Amount</th>
+                <th>Status</th>
+                <th>Delivery Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in auction %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td><img src="{{ i.auction.artwork.artwork_photo.url }}" width="100" height="100" alt="Artwork"></td>
+                <td>{{ i.auction.auctionhead_amount }}</td>
+                <td>{{ i.auction.auctionhead_todate }}</td>
+                <td>{{ i.auction.auction_starttime }}</td>
+                <td>{{ i.auction.artwork.artist.artist_name }}</td>
+                <td>{{ i.auctionbody_amount }}</td>
+                <td>
+                    {% if i.auction.auctionhead_status == 3 %}
+                        <span class="status-completed">Payment Completed</span>
+                    {% else %}
+                        <span class="status-pending">Auction Completed</span> | <a href="{% url 'User:auctionpayment' i.id %}">Payment</a>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if i.auction.deliveryboy %}
+                        {% if i.auction.deliveryboy_status == 0 %}
+                            <span class="status pending">Pending Pickup</span>
+                        {% elif i.auction.deliveryboy_status == 1 %}
+                            <span class="status collected">Order Collected</span>
+                        {% elif i.auction.deliveryboy_status == 2 %}
+                            <span class="status delivered">Order Delivered</span>
+                        {% endif %}
+                        <div class="delivery-info">
+                            <strong>Agent:</strong> {{i.auction.deliveryboy.deliveryboy_name}}<br>
+                            <strong>Contact:</strong> {{i.auction.deliveryboy.deliveryboy_contact}}
+                        </div>
+                    {% else %}
+                        <span class="status pending">Delivery Not Assigned</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>
+{% endblock %}
